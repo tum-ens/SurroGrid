@@ -1,5 +1,10 @@
 
 # Changelog
+## [Unreleased]
+
+### Fixed
+- Pass the profile year's start weekday to OpenDHW: hot-water rows generated before this fix carry the off-day pattern on the wrong weekdays, regenerated rows will differ.
+
 ## [2.0.0] - 2026-11-03
 
 GridExpand is now one Python package (`gridexpand`) with one `uv` environment and one command, backed by the

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import math
 
 import numpy as np
@@ -10,10 +11,13 @@ import OpenDHW
 from sqlalchemy import bindparam, text
 
 from gridexpand.allocation.config import config
+from gridexpand.common.timeframe import REFERENCE_YEAR
 from gridexpand.db.engine import get_engine
 
 
 EXPECTED_HOURS = 8760
+# Weekday of 1 January of the profile year in OpenDHW's convention (0 = Monday ... 6 = Sunday).
+PROFILE_YEAR_START_WEEKDAY = datetime.date(REFERENCE_YEAR, 1, 1).weekday()
 PRELIMINARY_SOURCE_FALLBACK = "duplicate_last_day"
 RO_HEAT_SERIES_NAME = "ro_heat_heating_load"
 RO_HEAT_UNIT = "W"
@@ -393,6 +397,7 @@ def generate_opendhw(buildings: pd.DataFrame, base_seed: int = 0) -> pd.DataFram
                     weekend_weekday_factor=1.2,
                     holidays=config.HOLIDAYS,
                     mean_drawoff_vol_per_day=40,
+                    initial_day=PROFILE_YEAR_START_WEEKDAY,
                 )
             water = OpenDHW.resample_water_series(profile, 3600)
             heat = OpenDHW.compute_heat(
